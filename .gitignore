@@ -18,6 +18,12 @@ android/app/release/
 android/key.properties
 android/lavarun.jks
 
+# Firebase config — provisioned per environment, keep out of VCS
+android/app/google-services.json
+
+# Obfuscation debug symbols
+build/debug_info/
+
 # IDE
 .idea/
 *.iml

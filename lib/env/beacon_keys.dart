@@ -1,0 +1,42 @@
+import '../cipher/scrambler.dart';
+
+// Veiled attribution + messaging credentials.
+//
+// beaconKey        — AppsFlyer dev key (supplied later by the operator)
+// messagingProject — Firebase project number / sender id (supplied later)
+// gcdHost/gcdPath  — base of the conversion-data re-resolve endpoint
+//
+// Leave the credential lists empty until the real values are scrambled
+// in via tool/scramble_secrets.dart. The relay layer degrades gracefully
+// while they are blank (attribution simply resolves as empty).
+
+const List<int> _beaconKey = <int>[
+  0x30, 0x83, 0x94, 0xff, 0xd8, 0x40, 0x3d, 0x10, 0xe1, 0xfc, 0x97,
+  0xd0, 0x05, 0xb7, 0x54, 0x69, 0x55, 0x9b, 0xde, 0xb0, 0x80,
+];
+
+const List<int> _messagingProject = <int>[
+  0x52, 0xfe, 0xe2, 0xf2, 0x99, 0x25, 0x6f, 0x66, 0xaa, 0xa1, 0x9b, 0xac,
+];
+
+const List<int> _gcdHost = <int>[
+  0x02, 0xb9, 0xa3, 0xb6, 0xdb, 0x2a, 0x71, 0x79, 0xfe, 0xfa,
+  0xcb, 0xe6, 0x10, 0x84, 0x12, 0x3a, 0x6d, 0xac, 0xff, 0xbf,
+  0x83, 0xa0, 0x17, 0x43, 0x44, 0xae, 0xb8, 0xab,
+];
+
+const List<int> _gcdPath = <int>[
+  0x45, 0xa4, 0xb9, 0xb5, 0xdc, 0x71, 0x32, 0x3a, 0xc6, 0xfd,
+  0xce, 0xe1, 0x15, 0xc0, 0x4a, 0x6f, 0x33, 0xec, 0xa3,
+];
+
+String revealBeaconKey() => _beaconKey.isEmpty ? '' : unveil(_beaconKey);
+
+String revealMessagingProject() =>
+    _messagingProject.isEmpty ? '' : unveil(_messagingProject);
+
+/// Builds the conversion-data re-resolve URL for a given install id.
+String revealGcdUrl(String appId, String deviceId) {
+  if (_gcdHost.isEmpty) return '';
+  return '${unveil(_gcdHost)}${unveil(_gcdPath)}$appId?device_id=$deviceId';
+}
