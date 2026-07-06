@@ -2,7 +2,7 @@ name: lavarun
 description: "Lava Run - a cute casual volcano tower-defense puzzle."
 publish_to: 'none'
 
-version: 1.0.1+2
+version: 1.0.1+3
 
 environment:
   sdk: ^3.12.2
@@ -40,9 +40,9 @@ dev_dependencies:
 flutter_launcher_icons:
   android: true
   ios: false
-  image_path: "assets/icon2.jpg"
+  image_path: "assets/icon2.png"
   adaptive_icon_background: "#2A1214"
-  adaptive_icon_foreground: "assets/icon2.jpg"
+  adaptive_icon_foreground: "assets/icon2.png"
   adaptive_icon_foreground_inset: 0
   remove_alpha_ios: true
 
@@ -54,7 +54,7 @@ flutter:
     - assets/horizontal_bg.jpg
     - assets/logo.webp
     - assets/icon.jpg
-    - assets/icon2.jpg
+    - assets/icon2.png
     - assets/dam_wall_block.webp
     - assets/ice_cooler.webp
     - assets/village_hut.webp

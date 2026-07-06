@@ -265,13 +265,20 @@ class _PortalStageState extends State<PortalStage> with WidgetsBindingObserver {
   window.__lrSaRunning = true;
   var ID = '__lrsa';
   var CSS =
+    // Zero out CSS env() safe-area variables so sites using
+    // env(safe-area-inset-*) don't leave blank notch gaps.
     ':root{' +
       '--safe-area-inset-top:0px!important;--safe-area-inset-right:0px!important;' +
       '--safe-area-inset-bottom:0px!important;--safe-area-inset-left:0px!important;' +
       '--sat:0px!important;--sar:0px!important;--sab:0px!important;--sal:0px!important;' +
+      '--safe-top:0px!important;--safe-right:0px!important;' +
+      '--safe-bottom:0px!important;--safe-left:0px!important;' +
     '}' +
-    'html,body,#app,#root,#__nuxt,#__layout{' +
-      'padding-top:0!important;padding-left:0!important;padding-right:0!important;margin-top:0!important;' +
+    // Only remove top-padding/margin from known shell wrappers that
+    // mirror the notch inset. Do NOT touch padding-left/right or
+    // horizontal margins — the site relies on those for its own layout.
+    '.gameview-mobile-header,.app-header,.app-wrapper-header{' +
+      'padding-top:0!important;margin-top:0!important;' +
     '}';
   function kbOpen(){
     if (!window.visualViewport) return false;
