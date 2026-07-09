@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Android 12+ splash icon.
+
+    windowSplashScreenAnimatedIcon silently ignores flat bitmaps and
+    falls back to the launcher icon, which then looks cropped. We hand
+    it an AdaptiveIconDrawable identical to ic_launcher so the splash
+    matches the home-screen icon pixel for pixel under Pixel circle,
+    OneUI squircle, and MIUI teardrop masks alike.
+-->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/launch_bg" />
+    <foreground>
+        <inset
+            android:drawable="@mipmap/icon2"
+            android:inset="14%" />
+    </foreground>
+    <monochrome>
+        <inset
+            android:drawable="@mipmap/icon2"
+            android:inset="14%" />
+    </monochrome>
+</adaptive-icon>

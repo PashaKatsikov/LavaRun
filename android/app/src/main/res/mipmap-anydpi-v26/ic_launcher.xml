@@ -1,9 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+    Hand-rolled adaptive icon.
+
+    flutter_launcher_icons drops the source art edge-to-edge into the
+    foreground layer, so Pixel's circular mask (and Samsung's squircle /
+    OneUI teardrop) trims the corners of icon2 and looks clipped. We
+    inset the art by 14% (~15dp within the 108dp foreground) so the
+    full volcano shield sits comfortably inside every OEM mask.
+-->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-  <background android:drawable="@color/ic_launcher_background"/>
-  <foreground>
-      <inset
-          android:drawable="@drawable/ic_launcher_foreground"
-          android:inset="0%" />
-  </foreground>
+    <background android:drawable="@color/launch_bg" />
+    <foreground>
+        <inset
+            android:drawable="@mipmap/icon2"
+            android:inset="14%" />
+    </foreground>
+    <monochrome>
+        <inset
+            android:drawable="@mipmap/icon2"
+            android:inset="14%" />
+    </monochrome>
 </adaptive-icon>

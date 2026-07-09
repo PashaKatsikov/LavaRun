@@ -38,12 +38,16 @@ dev_dependencies:
   flutter_launcher_icons: ^0.14.1
 
 flutter_launcher_icons:
+  # NOTE: mipmap-anydpi-v26/ic_launcher.xml and
+  # drawable-anydpi-v26/ic_splash_logo.xml are maintained by hand.
+  # Re-running `flutter_launcher_icons` will overwrite ic_launcher.xml
+  # with an edge-to-edge foreground (default) — restore it from git.
   android: true
   ios: false
   image_path: "assets/icon2.png"
-  adaptive_icon_background: "#2A1214"
+  adaptive_icon_background: "#0B0405"
   adaptive_icon_foreground: "assets/icon2.png"
-  adaptive_icon_foreground_inset: 0
+  adaptive_icon_foreground_inset: 14
   remove_alpha_ios: true
 
 flutter:

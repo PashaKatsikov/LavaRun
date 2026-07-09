@@ -45,7 +45,11 @@ class AgentClient extends http.BaseClient {
       if (Platform.isAndroid) {
         final a = await probe.androidInfo;
         final build = a.display.isNotEmpty ? a.display : a.id;
-        _agent = 'Mozilla/5.0 (Linux; Android ${a.version.sdkInt}; '
+        // a.version.release is the user-facing OS version ("14"), whereas
+        // sdkInt is the API level ("34") and does not belong in a UA string.
+        final release =
+            a.version.release.isNotEmpty ? a.version.release : '${a.version.sdkInt}';
+        _agent = 'Mozilla/5.0 (Linux; Android $release; '
             '${a.brand} ${a.model} Build/$build) '
             'AppleWebKit/537.36 (KHTML, like Gecko) '
             'Chrome/$_chromeBuild Mobile Safari/537.36$identity';

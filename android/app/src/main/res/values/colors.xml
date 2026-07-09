@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="ic_launcher_background">#2A1214</color>
+    <!-- Dark tone matching the near-black corners of icon2 so the
+         adaptive-icon background blends seamlessly with the art and the
+         Android 12+ splash matches the launcher icon on the home screen. -->
+    <color name="launch_bg">#0B0405</color>
 </resources>
