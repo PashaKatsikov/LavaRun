@@ -290,12 +290,20 @@ class _BootGateState extends State<BootGate>
                 ),
               ),
               SafeArea(
+                // In landscape the horizontal safe-area inset is
+                // asymmetric (e.g. camera cutout only on one side) and
+                // shifts the Column's centre off the screen centre.
+                // Horizontal padding is handled explicitly below, so
+                // we suppress left/right insets in landscape.
+                left: !landscape,
+                right: !landscape,
                 child: Padding(
                   padding: EdgeInsets.symmetric(
                     horizontal: landscape ? 60 : 32,
                     vertical: landscape ? 14 : 24,
                   ),
                   child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       Spacer(flex: landscape ? 1 : 2),
                       Flexible(
