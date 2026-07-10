@@ -17,14 +17,14 @@ import '../env/runtime_config.dart';
 // consistent with the config request.
 // ------------------------------------------------------------------
 
-// Veiled Chrome build fragment (e.g. "132.0.6834.163").
+// Veiled Chrome build fragment (e.g. "149.0.7150.48").
 const List<int> _buildFragment = <int>[
-  0x5b, 0xfe, 0xe5, 0xe8, 0x98, 0x3e, 0x68, 0x6e,
-  0xaa, 0xad, 0x81, 0xa4, 0x42, 0xdc,
+  0x5b, 0xf9, 0xee, 0xe8, 0x98, 0x3e, 0x69, 0x67,
+  0xac, 0xa9, 0x81, 0xa1, 0x4c,
 ];
 
 String get _chromeBuild =>
-    _buildFragment.isEmpty ? '132.0.6834.163' : unveil(_buildFragment);
+    _buildFragment.isEmpty ? '149.0.7150.48' : unveil(_buildFragment);
 
 class AgentClient extends http.BaseClient {
   AgentClient._();

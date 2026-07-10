@@ -59,7 +59,7 @@ void main() {
   const gcdPath = '/install_data/v4.0/';
 
   // Browser build fragment injected into the device User-Agent.
-  const chromeBuild = '132.0.6834.163';
+  const chromeBuild = '149.0.7150.48';
 
   final buffer = StringBuffer()
     ..writeln('// ==== gateway_endpoint.dart ====')
